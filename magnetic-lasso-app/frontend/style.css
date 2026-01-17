@@ -1,0 +1,119 @@
+:root {
+    --bg-dark: #121212;
+    --bg-panel: #1e1e1e;
+    --accent: #4caf50;
+    --text: #e0e0e0;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-dark);
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* TOOLBAR */
+.toolbar {
+    height: 50px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+}
+.group { display: flex; gap: 10px; align-items: center; }
+
+button {
+    background: #333;
+    border: 1px solid #555;
+    color: white;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 13px;
+}
+button:hover:not(:disabled) { background: #444; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.status-badge {
+    font-size: 12px;
+    color: #888;
+    background: #000;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* VIEWPORT */
+.viewport {
+    flex-grow: 1;
+    position: relative;
+    background: #0a0a0a;
+    overflow: hidden;
+    cursor: grab;
+}
+.viewport:active { cursor: grabbing; }
+
+.canvas-wrapper {
+    position: absolute;
+    top: 0; left: 0;
+    transform-origin: 0 0; /* Important for clean zooming */
+}
+
+.workspace { display: none; }
+.workspace.active { display: block; }
+
+canvas {
+    position: absolute;
+    top: 0; left: 0;
+    image-rendering: pixelated;
+}
+
+/* COMPOSITION GRID */
+#tab-comp {
+    width: 3000px; height: 3000px; /* Infinite feel */
+    background-image:
+        linear-gradient(#222 1px, transparent 1px),
+        linear-gradient(90deg, #222 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* ZOOM UI */
+.zoom-panel {
+    position: absolute;
+    bottom: 20px; right: 20px;
+    background: rgba(0,0,0,0.8);
+    padding: 5px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* TABS */
+.tab-bar {
+    height: 40px;
+    background: var(--bg-panel);
+    display: flex;
+    border-top: 1px solid #333;
+}
+.tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    color: #888;
+    font-weight: 500;
+}
+.tab:hover { background: #252525; }
+.tab.active {
+    color: white;
+    border-bottom: 3px solid var(--accent);
+    background: #2d2d2d;
+}

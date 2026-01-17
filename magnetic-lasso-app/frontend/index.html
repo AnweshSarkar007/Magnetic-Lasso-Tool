@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnetic Lasso Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="toolbar">
+        <div class="group">
+            <button onclick="document.getElementById('fileInput').click()">📂 Open Image</button>
+            <input type="file" id="fileInput" hidden accept="image/*">
+            <span id="status" class="status-badge">Idle</span>
+        </div>
+        
+        <div class="group">
+            <button id="btnCopy" disabled>✂️ Copy Selection (Ctrl+C)</button>
+            <button id="btnPaste" disabled>📋 Paste (Ctrl+V)</button>
+        </div>
+        
+        <div class="group">
+            <button id="btnSave">💾 Save Result</button>
+        </div>
+    </div>
+
+    <div class="viewport" id="viewport">
+        <div class="canvas-wrapper" id="canvasWrapper">
+            
+            <div id="tab-source" class="workspace active">
+                <canvas id="cSrcImg"></canvas>
+                <canvas id="cSrcUI"></canvas>
+            </div>
+
+            <div id="tab-comp" class="workspace">
+                <canvas id="cComp"></canvas>
+            </div>
+
+        </div>
+
+        <div class="zoom-panel">
+            <button onclick="zoom(-0.1)">-</button>
+            <span id="zoomLabel">100%</span>
+            <button onclick="zoom(0.1)">+</button>
+        </div>
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab active" onclick="setTab('source')">1. Source Image</div>
+        <div class="tab" onclick="setTab('comp')">2. Composition</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

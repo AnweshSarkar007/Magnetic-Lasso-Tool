@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+
+# Environment variables
+.env
+
+# Project specific temp folders
+backend/temp/
+uploads/
+
+# OS generated files
+.DS_Store
+Thumbs.db
